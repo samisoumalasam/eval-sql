@@ -46,3 +46,14 @@ BEGIN
     ORDER BY n.valeur DESC;
 END //
 DELIMITER ;
+--5. Faire un trigger pour vérifier que la note soit entre 0 et 100
+DELIMITER //
+CREATE TRIGGER CheckNoteBeforeInsert
+BEFORE INSERT ON note
+FOR EACH ROW
+BEGIN
+    IF NEW.valeur < 0 OR NEW.valeur > 100 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La note doit être entre 0 et 100.';
+    END IF;
+END //
+DELIMITER ;
