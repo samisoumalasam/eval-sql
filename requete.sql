@@ -12,3 +12,20 @@ FROM athlete a
 JOIN participation p ON p.id_athlete = a.id_athlete
 GROUP BY a.id_athlete, a.nom, a.prenom
 HAVING COUNT(p.id_epreuve) >= 2;
+
+--3. Afficher le nom et le pays des athlètes qui n'ont pas pu participer a la run mais qui était bien prévu dans l'épreuve
+SELECT
+    a.nom,
+    a.prenom,
+    p.nom AS pays,
+    e.nom AS epreuve
+FROM participation pa
+JOIN athlete  a ON a.id_athlete = pa.id_athlete
+JOIN pays     p ON p.id_pays    = a.id_pays
+JOIN epreuve  e ON e.id_epreuve = pa.id_epreuve
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM run r
+    WHERE r.id_athlete = pa.id_athlete
+      AND r.id_epreuve = pa.id_epreuve
+);
