@@ -29,3 +29,20 @@ WHERE NOT EXISTS (
     WHERE r.id_athlete = pa.id_athlete
       AND r.id_epreuve = pa.id_epreuve
 );
+
+
+--4. Créer une procédure stockée pour avoir le classement selon une épreuve
+DELIMITER //
+CREATE PROCEDURE GetClassementEpreuve(IN epreuve_id INT)
+BEGIN
+    SELECT
+        a.nom,
+        a.prenom,
+        n.valeur AS note_finale
+    FROM run r
+    JOIN athlete a ON r.id_athlete = a.id_athlete
+    JOIN note n ON r.id_run = n.id_run
+    WHERE r.id_epreuve = epreuve_id
+    ORDER BY n.valeur DESC;
+END //
+DELIMITER ;
