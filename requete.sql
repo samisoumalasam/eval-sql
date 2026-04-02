@@ -57,3 +57,7 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
+
+--Bonus : amélioration possible de la base
+-- Dans cette base de données il n'y a pas de genre attribué aux athlètes, alors que dans les épreuves aux JO, les épreuves sont séparés en fonction du genre
+-- Plus de discipline dans les épreuves.
